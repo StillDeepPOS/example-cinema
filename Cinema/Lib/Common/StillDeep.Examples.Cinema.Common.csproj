@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    What the screens of the cinema (posts, website) read the same way: the programme, the seat plan and
+    the payment methods. No price is computed here.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>StillDeep.Examples.Cinema.Common</RootNamespace>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Public contract read by the shared code. -->
+    <PackageReference Include="StillDeep.Intelligence.Client" />
+  </ItemGroup>
+</Project>

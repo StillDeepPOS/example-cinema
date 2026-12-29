@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Self-service kiosk of the lobby: a customer buys tickets alone and pays by card.
+    Provides its window, its order page and its pos.json; programme and hall come from the Shell. Windows and Linux.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <TargetFramework Condition=" '$(DeskWindows)' == 'true' ">net11.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>StillDeep.Examples.Cinema.Kiosk</RootNamespace>
+    <AssemblyName>StillDeep.Examples.Cinema.Kiosk</AssemblyName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- A page gets its PosContext in its constructor: compiled XAML only, no runtime loader. -->
+    <NoWarn>$(NoWarn);AVLN3001</NoWarn>
+    <ApplicationIcon>..\..\assets\stilldeep.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Lib\Shell\StillDeep.Examples.Cinema.Shell.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="pos.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\demo\demo-identity.enc" Link="demo-identity.enc" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

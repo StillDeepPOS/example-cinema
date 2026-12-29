@@ -1,0 +1,44 @@
+@page "/"
+@inject StillDeepPost Post
+
+@* The programme: each showing the website sells leads to its seats. *@
+@if (_refused is not null)
+{
+    <p class="refused">@_refused</p>
+}
+else if (_shows.Count == 0)
+{
+    <p>@Lang.T("Rien en vente en ce moment.", "Nothing on sale right now.")</p>
+}
+@foreach (IGrouping<string, ShowTime> show in _shows.GroupBy(s => s.Show.EventId))
+{
+    <h2>@show.First().Show.DisplayName</h2>
+    <div class="grid">
+        @foreach (ShowTime time in show.Take(12))
+        {
+            <a href="/buy?showing=@time.Showing.ScheduleId"><b>@Post.Format.DateTimeLabel(time.Showing.StartsAt)</b> @time.Showing.RoomLabel
+                @if (time.Showing.FromPrice is { } from)
+                {
+                    <span>@Lang.T("dès", "from") @Post.Format.Money(from)</span>
+                }
+            </a>
+        }
+    </div>
+}
+
+@code {
+    private IReadOnlyList<ShowTime> _shows = [];
+    private string? _refused;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _shows = await Post.Shows.OnSaleAsync();
+        }
+        catch (RpcException ex)
+        {
+            _refused = Post.Explain(ex);
+        }
+    }
+}

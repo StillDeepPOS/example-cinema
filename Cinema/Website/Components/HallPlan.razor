@@ -1,0 +1,61 @@
+@* Plan of a numbered section: each seat at its place in the hall (Seat.attributes_json), free or not as the engine says.
+   A checkbox per seat: the page works without a script. *@
+<p class="front">@T("ÉCRAN", "SCREEN")</p>
+<div class="plan" tabindex="0" role="group" aria-label="@T("Plan de la salle", "Plan of the hall")">
+    @foreach (IGrouping<int, Seat> row in Seats.GroupBy(s => SeatMarks.Place(s).Row).OrderBy(r => r.Key))
+    {
+        Dictionary<int, Seat> places = row.GroupBy(s => SeatMarks.Place(s).Column).ToDictionary(g => g.Key, g => g.First());
+        <div class="row">
+            <span class="row-name" aria-hidden="true">@row.First().RowLabel</span>
+            @for (int column = _first; column <= _last; column++)
+            {
+                @if (places.TryGetValue(column, out Seat? seat))
+                {
+                    bool free = seat.Status == SeatStatus.Available;
+                    <label class="seat @seat.Mark @(SeatMarks.Moves(seat) ? "moves" : null)" title="@Name(seat)">
+                        <input type="checkbox" name="seat" value="@seat.SeatId" disabled="@(!free)" checked="@(free && Chosen.Contains(seat.SeatId))" aria-label="@Name(seat)" />
+                        <span>@seat.SeatNumber</span>
+                    </label>
+                }
+                else
+                {
+                    <span class="gap"></span>
+                }
+            }
+        </div>
+    }
+</div>
+<ul class="legend">
+    <li><span class="sample"></span> @T("Libre", "Available")</li>
+    <li><span class="sample picked"></span> @T("Choisi", "Chosen")</li>
+    <li><span class="sample taken"></span> @T("Pris", "Taken")</li>
+    @foreach (string mark in Marks)
+    {
+        <li><span class="sample @(mark == SeatMarks.Dbox ? "moves" : mark)"></span> @Capital(SeatMarks.Name(mark, IsEnglish))</li>
+    }
+</ul>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<Seat> Seats { get; set; } = [];
+
+    [Parameter] public IReadOnlyCollection<string> Chosen { get; set; } = [];
+
+    private int _first;
+    private int _last;
+
+    private IEnumerable<string> Marks => Seats.Select(s => s.Mark).Concat(Seats.Any(SeatMarks.Moves) ? [SeatMarks.Dbox] : []).Where(m => m.Length > 0).Distinct();
+
+    protected override void OnParametersSet()
+    {
+        _first = Seats.Count == 0 ? 1 : Seats.Min(s => SeatMarks.Place(s).Column);
+        _last = Seats.Count == 0 ? 0 : Seats.Max(s => SeatMarks.Place(s).Column);
+    }
+
+    private static string Name(Seat seat) => string.Join(", ", new[]
+    {
+        T("Siège ", "Seat ") + seat.RowLabel + seat.SeatNumber,
+        SeatMarks.Name(seat.Mark, IsEnglish),
+        SeatMarks.Moves(seat) ? SeatMarks.Name(SeatMarks.Dbox, IsEnglish) : string.Empty,
+        seat.Status == SeatStatus.Available ? string.Empty : T("pris", "taken"),
+    }.Where(part => part.Length > 0));
+}

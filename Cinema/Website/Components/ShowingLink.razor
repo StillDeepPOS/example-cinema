@@ -1,0 +1,38 @@
+@* A showing as a button: its hour, its hall, what is left. The state is the engine's (EventSchedule.status). *@
+@inject Programme Programme
+
+@if (Showing.Status == "open")
+{
+    <a class="showing" href="showing/@Showing.ScheduleId">
+        <strong>@Label</strong>
+        <span>@Showing.RoomLabel</span>
+        <span>@Left</span>
+    </a>
+}
+else
+{
+    <span class="showing off">
+        <strong>@Label</strong>
+        <span>@Showing.RoomLabel</span>
+        <span>@(Showing.Status switch
+        {
+            "sold_out" => T("Complet", "Sold out"),
+            "cancelled" => T("Annulée", "Cancelled"),
+            _ => T("Vente fermée", "Sale closed"),
+        })</span>
+    </span>
+}
+
+@code {
+    [Parameter, EditorRequired] public EventSchedule Showing { get; set; } = null!;
+
+    /// <summary>The date is written with the hour: a list of dates, not the hours of one day.</summary>
+    [Parameter] public bool WithDate { get; set; }
+
+    private string Label => WithDate
+        ? ShortDay(Programme.Wall(Showing)) + " · " + Time(Programme.Wall(Showing))
+        : Time(Programme.Wall(Showing));
+
+    private string Left => (Showing.FromPrice is { } lowest ? T("dès ", "from ") + Money(lowest) : string.Empty)
+        + (Showing.HasAvailable ? T($" · {Showing.Available} places", $" · {Showing.Available} seats left") : string.Empty);
+}

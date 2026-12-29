@@ -1,0 +1,69 @@
+<shell:PosView xmlns="https://github.com/avaloniaui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:shell="using:StillDeep.Examples.Cinema.Shell"
+               xmlns:ui="using:StillDeep.Examples.Cinema.Shell.Ui"
+               x:Class="StillDeep.Examples.Cinema.Shell.Views.AccountPanel">
+    <!--
+      Account of a customer: what they owe, their charge account and their cards, then their unpaid invoices to pay
+      together and their cards. Filled by the code: every amount is the engine's.
+    -->
+    <shell:PosView.Styles>
+        <Style Selector="Border.figure">
+            <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="Padding" Value="16,10" />
+        </Style>
+        <Style Selector="Border.figure.due">
+            <Setter Property="Background" Value="{DynamicResource CopperSoftBrush}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource CopperInkBrush}" />
+        </Style>
+        <Style Selector="Border.item">
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+            <Setter Property="Padding" Value="4,8" />
+        </Style>
+        <!-- Placement in styles, not on the controls: a value written on a control wins over the « phone » styles. -->
+        <Style Selector="UniformGrid#Figures">
+            <Setter Property="Rows" Value="1" />
+            <Setter Property="ColumnSpacing" Value="12" />
+            <Setter Property="RowSpacing" Value="8" />
+        </Style>
+        <Style Selector="StackPanel#CardsPart">
+            <Setter Property="Grid.Column" Value="1" />
+        </Style>
+        <Style Selector=":is(shell|PosView).phone UniformGrid#Figures">
+            <Setter Property="Rows" Value="0" />
+            <Setter Property="Columns" Value="2" />
+        </Style>
+        <Style Selector=":is(shell|PosView).phone StackPanel#InvoicesPart">
+            <Setter Property="Grid.ColumnSpan" Value="2" />
+        </Style>
+        <Style Selector=":is(shell|PosView).phone StackPanel#CardsPart">
+            <Setter Property="Grid.Row" Value="1" />
+            <Setter Property="Grid.Column" Value="0" />
+            <Setter Property="Grid.ColumnSpan" Value="2" />
+        </Style>
+    </shell:PosView.Styles>
+    <ScrollViewer>
+        <StackPanel Spacing="14">
+            <TextBlock x:Name="Reading" Classes="muted" />
+            <UniformGrid x:Name="Figures" />
+            <Grid ColumnDefinitions="3*,2*" RowDefinitions="Auto,Auto" ColumnSpacing="20" RowSpacing="14">
+                <StackPanel x:Name="InvoicesPart" Spacing="4">
+                    <TextBlock x:Name="InvoicesTitle" Classes="group" />
+                    <TextBlock x:Name="NoInvoice" Classes="muted" />
+                    <StackPanel x:Name="Invoices" />
+                    <StackPanel x:Name="PayBar" Spacing="8" Margin="0,10,0,0" IsVisible="False">
+                        <TextBlock x:Name="DueText" Classes="title" FontSize="18" />
+                        <WrapPanel x:Name="Methods" ItemSpacing="8" LineSpacing="8" />
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel x:Name="CardsPart" Spacing="4">
+                    <TextBlock x:Name="CardsTitle" Classes="group" />
+                    <TextBlock x:Name="NoCard" Classes="muted" TextWrapping="Wrap" />
+                    <StackPanel x:Name="Cards" />
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</shell:PosView>

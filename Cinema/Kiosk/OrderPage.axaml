@@ -1,0 +1,23 @@
+<shell:PosView xmlns="https://github.com/avaloniaui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:shell="using:StillDeep.Examples.Cinema.Shell"
+               xmlns:ui="using:StillDeep.Examples.Cinema.Shell.Ui"
+               x:Class="StillDeep.Examples.Cinema.Kiosk.OrderPage">
+    <!-- The order before payment: its tickets, its total as the engine computes it, and the cards the kiosk takes. -->
+    <ScrollViewer>
+        <Border Classes="card" Padding="28,24" Margin="2,2,2,24" MaxWidth="680" VerticalAlignment="Center">
+            <StackPanel Spacing="14">
+                <TextBlock x:Name="Heading" Classes="h1" />
+                <StackPanel x:Name="Lines" Spacing="10" />
+                <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0" Padding="0,12,0,0">
+                    <StackPanel x:Name="Totals" Spacing="4" />
+                </Border>
+                <Border x:Name="AgeBanner" Classes="banner warn" IsVisible="False">
+                    <TextBlock x:Name="AgeText" TextWrapping="Wrap" />
+                </Border>
+                <TextBlock x:Name="Question" Classes="title" Margin="0,6,0,0" />
+                <ui:FillWrapPanel x:Name="Cards" MinItemWidth="220" ItemSpacing="12" LineSpacing="12" />
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</shell:PosView>

@@ -1,0 +1,68 @@
+<shell:PosView xmlns="https://github.com/avaloniaui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:shell="using:StillDeep.Examples.Cinema.Shell"
+               xmlns:ui="using:StillDeep.Examples.Cinema.Shell.Ui"
+               x:Class="StillDeep.Examples.Cinema.Shell.Views.TicketPanel">
+    <!--
+      Tickets pane of the sale: the programme (a day and its films, or the shows and their dates), then the hall of the
+      chosen showing (HallPanel).
+    -->
+    <shell:PosView.Styles>
+        <Style Selector="Border.film">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="Padding" Value="12" />
+            <Setter Property="BoxShadow" Value="{DynamicResource ShadowMd}" />
+        </Style>
+        <!-- A film poster is 2:3. -->
+        <Style Selector="Border.poster">
+            <Setter Property="Width" Value="84" />
+            <Setter Property="Height" Value="126" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="ClipToBounds" Value="True" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Background" Value="{DynamicResource PhotoBrush}" />
+        </Style>
+        <Style Selector="Border.poster.tall">
+            <Setter Property="Width" Value="NaN" />
+            <Setter Property="Height" Value="250" />
+            <Setter Property="CornerRadius" Value="13,13,4,4" />
+        </Style>
+        <!-- A showing: the time first, then the hall and what is left. -->
+        <Style Selector="Button.showing">
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="14,7" />
+            <Setter Property="MinWidth" Value="112" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+        </Style>
+        <Style Selector="Button.showing /template/ Border#Root">
+            <Setter Property="BoxShadow" Value="none" />
+        </Style>
+        <Style Selector="Button.showing:pointerover">
+            <Setter Property="Background" Value="{DynamicResource SelectedBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource OnSelectedBrush}" />
+        </Style>
+    </shell:PosView.Styles>
+
+    <Panel>
+        <DockPanel x:Name="ProgrammePane">
+            <TextBlock x:Name="Status" DockPanel.Dock="Top" Classes="muted" Margin="4,0,0,10" TextWrapping="Wrap" IsVisible="False" />
+            <ScrollViewer x:Name="DaysScroll" DockPanel.Dock="Top" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Margin="0,0,0,4">
+                <StackPanel x:Name="Days" Orientation="Horizontal" Spacing="8" Margin="2,2,2,18" />
+            </ScrollViewer>
+            <ScrollViewer>
+                <Panel Margin="2,2,14,16">
+                    <!-- One column at a counter, two on the wide screen of a kiosk. -->
+                    <ui:FillWrapPanel x:Name="Films" MinItemWidth="540" ItemSpacing="12" LineSpacing="12" />
+                    <ui:FillWrapPanel x:Name="Shows" MinItemWidth="190" ItemSpacing="14" LineSpacing="14" />
+                </Panel>
+            </ScrollViewer>
+        </DockPanel>
+
+        <ContentControl x:Name="HallHost" IsVisible="False" />
+    </Panel>
+</shell:PosView>

@@ -1,0 +1,89 @@
+@page "/order/{Token:guid}"
+@inject Orders Orders
+@inject ShowPost Post
+@inject NavigationManager Navigation
+@inject IOptions<SiteOptions> Options
+
+<PageTitle>@T("Votre commande", "Your order") — @Options.Value.Name</PageTitle>
+<HeadContent><meta name="robots" content="noindex" /></HeadContent>
+
+@if (_order is null || !Payable)
+{
+    <section class="wrap panel notice">
+        <h1>@T("Commande terminée", "Order ended")</h1>
+        <p>@Messages.Explain(_order is null ? "order_unknown" : "order_expired")</p>
+        <p><a class="button" href="@(_order is null ? "./" : $"showing/{_order.ScheduleId}")">@T("Choisir de nouveau", "Choose again")</a></p>
+    </section>
+}
+else
+{
+    <div class="wrap narrow">
+        <h1>@T("Votre commande", "Your order")</h1>
+        <section class="panel">
+            <OrderTitle Cart="_order.Cart" />
+            <OrderSummary Cart="_order.Cart" />
+            <p class="hold">@T($"Vos places sont retenues jusqu'à {HeldUntil}.", $"Your seats are held until {HeldUntil}")</p>
+        </section>
+
+        @if (_refused is not null)
+        {
+            <p class="alert" role="alert">@Messages.Explain(_refused.Refused, _refused.Said)</p>
+        }
+
+        <form method="post" class="panel pay" @formname="pay" @onsubmit="PayAsync">
+            <AntiforgeryToken />
+            <h2>@T("Paiement par carte", "Card payment")</h2>
+            <p class="muted">@T("Démonstration : rien n'est débité. Carte d'essai 4242 4242 4242 4242, toute date à venir, n'importe quel code.", "Demo: nothing is charged. Test card 4242 4242 4242 4242, any future date, any code.")</p>
+            <label>@T("Nom sur la carte", "Name on card") <input name="holder" autocomplete="cc-name" maxlength="80" required /></label>
+            <label>@T("Numéro de carte", "Card number") <input name="number" autocomplete="cc-number" inputmode="numeric" maxlength="23" required /></label>
+            <div class="pair">
+                <label>@T("Expiration (MM/AA)", "Expiry (MM/YY)") <input name="expiry" autocomplete="cc-exp" maxlength="7" required /></label>
+                <label>@T("Code de sécurité", "Security code") <input name="code" autocomplete="cc-csc" inputmode="numeric" maxlength="4" required /></label>
+            </div>
+            <p class="actions"><button type="submit" class="button">@T("Payer", "Pay") @Money(_order.Cart.GrandTotal)</button></p>
+        </form>
+
+        <form method="post" @formname="cancel" @onsubmit="CancelAsync">
+            <AntiforgeryToken />
+            <button type="submit" class="button ghost">@T("Annuler la commande", "Cancel the order")</button>
+        </form>
+    </div>
+}
+
+@code {
+    [Parameter] public Guid Token { get; set; }
+
+    [CascadingParameter] public HttpContext HttpContext { get; set; } = null!;
+
+    private Order? _order;
+    private OrderOutcome? _refused;
+
+    /// <summary>Held, or its payment is still being checked.</summary>
+    private bool Payable => _order is not null && (Orders.IsHeld(_order) || _order is { State: OrderState.Held, Payment: not null });
+
+    private string HeldUntil => Post.Contract is { } contract && _order is { } order
+        ? Time(contract.Wall(Google.Protobuf.WellKnownTypes.Timestamp.FromDateTime(DateTime.SpecifyKind(order.HeldUntil, DateTimeKind.Utc))))
+        : string.Empty;
+
+    protected override void OnInitialized()
+    {
+        _order = Orders.Find(Token);
+        if (_order is { State: OrderState.Paid } && HttpMethods.IsGet(HttpContext.Request.Method)) Navigation.NavigateTo($"thanks/{Token}");
+    }
+
+    private async Task PayAsync()
+    {
+        IFormCollection form = await HttpContext.Request.ReadFormAsync();
+        DateTime today = Post.Contract is { } contract
+            ? contract.Wall(Google.Protobuf.WellKnownTypes.Timestamp.FromDateTime(contract.UtcNow(TimeProvider.System))).Date : DateTime.UtcNow.Date;
+        TestCard card = new(form["holder"].ToString(), form["number"].ToString(), form["expiry"].ToString(), form["code"].ToString(), today);
+        _refused = await Orders.PayAsync(Token, card, CancellationToken.None);
+        if (_refused.Order is not null) Navigation.NavigateTo($"thanks/{Token}");
+    }
+
+    private async Task CancelAsync()
+    {
+        await Orders.CancelAsync(Token);
+        Navigation.NavigateTo(_order is { State: OrderState.Paid } ? $"thanks/{Token}" : _order is { } order ? $"showing/{order.ScheduleId}" : "./");
+    }
+}

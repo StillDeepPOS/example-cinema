@@ -1,0 +1,37 @@
+@inherits LayoutComponentBase
+@inject IOptions<SiteOptions> Options
+
+<header class="top">
+    <div class="wrap top-bar">
+        <a class="brand" href="./">@Options.Value.Name</a>
+        <nav aria-label="@T("Navigation principale", "Main navigation")">
+            <a href="./">@T("Programme", "Programme")</a>
+            @* Language switch: the same page in the other language, named in that language. *@
+            <a class="lang" href="@OtherLanguage" lang="@T("en-CA", "fr-CA")" hreflang="@T("en", "fr")">@T("English", "Français")</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    @Body
+</main>
+
+<footer class="foot">
+    <div class="wrap foot-bar">
+        <span>@T("Billetterie en ligne propulsée par", "Online ticketing powered by")</span>
+        <a class="foot-brand" href="@SiteIn(Options.Value.SiteUrl)">
+            <picture>
+                <source srcset="stilldeep-dark.svg" media="(prefers-color-scheme: dark)" />
+                <img src="stilldeep-light.svg" alt="" width="20" height="20" />
+            </picture>
+            <strong>StillDeep</strong>
+        </a>
+    </div>
+</footer>
+
+@code {
+    [CascadingParameter] public HttpContext HttpContext { get; set; } = null!;
+
+    /// <summary>The current page in the other language (address relative to the website's base).</summary>
+    private string OtherLanguage => WithLanguage(Relative(HttpContext.Request), IsEnglish ? "fr" : "en");
+}

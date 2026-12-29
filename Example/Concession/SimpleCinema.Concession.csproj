@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Simple Cinema concession: popcorn, drinks and tickets. Only its own screens live here; startup, sign-in, shift, cart and
+    payment come from SimpleCinema.Forms, and every call to StillDeep from SimpleCinema.Core. Windows only (WinForms).
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SimpleCinema.Concession</RootNamespace>
+    <ApplicationIcon>..\..\assets\stilldeep.ico</ApplicationIcon>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <!-- See SimpleCinema.Forms.csproj: WinForms ownership of child controls, and modal boxes. -->
+    <NoWarn>$(NoWarn);CA2000;CA2213;CA1849</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Lib\Forms\SimpleCinema.Forms.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="pos.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\demo\demo-identity.enc" Link="demo-identity.enc" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

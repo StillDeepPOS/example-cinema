@@ -1,0 +1,208 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--
+      « Marquee » palette of the cinema, light and dark. The night blue of its sign carries the action, the amber of the marquee
+      bulbs the price and the current marker, on the cream of its walls. The theme follows the system's. Screens read these keys as DynamicResource, never a colour code.
+    -->
+    <!-- Manrope, embedded in the assembly (Fonts/, OFL licence): the same font as the web. -->
+    <FontFamily x:Key="BrandFont">fonts:Cinema#Manrope</FontFamily>
+
+    <!-- Height of the mark, or of the post's own logo: in the header, then on the sign-in card and the startup window. -->
+    <x:Double x:Key="HeaderLogoSize">36</x:Double>
+    <x:Double x:Key="GateLogoSize">64</x:Double>
+    <!-- Where the sign-in card stands over its photo (GateBrush): Left or Right leaves the subject in sight. -->
+    <HorizontalAlignment x:Key="GateCardAlignment">Left</HorizontalAlignment>
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="PageBrush" Color="#FFF4F0E6" />
+            <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="SurfaceAltBrush" Color="#FFEAE5D8" />
+            <SolidColorBrush x:Key="SurfaceRaisedBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="TabPillBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="StoneBrush" Color="#FFE3DCCB" />
+            <SolidColorBrush x:Key="LineBrush" Color="#1C13204A" />
+            <SolidColorBrush x:Key="LineStrongBrush" Color="#3813204A" />
+            <SolidColorBrush x:Key="EdgeBrush" Color="#FFC6C9D2" />
+            <!-- Line under table headers: clearly stronger than the lines between rows. -->
+            <SolidColorBrush x:Key="RuleBrush" Color="#FFADB1BE" />
+            <SolidColorBrush x:Key="TextBrush" Color="#FF121621" />
+            <SolidColorBrush x:Key="MutedBrush" Color="#FF4B4F5C" />
+            <SolidColorBrush x:Key="PrimaryBrush" Color="#FF1B2F86" />
+            <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#FF13226A" />
+            <SolidColorBrush x:Key="OnPrimaryBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="FocusBrush" Color="#FF13204A" />
+            <SolidColorBrush x:Key="SelectedBrush" Color="#FFD9DDEB" />
+            <SolidColorBrush x:Key="SelectedHoverBrush" Color="#FFC9CFE3" />
+            <SolidColorBrush x:Key="OnSelectedBrush" Color="#FF1B2F86" />
+            <SolidColorBrush x:Key="HighlightBrush" Color="#FFE3E6F0" />
+            <SolidColorBrush x:Key="CopperBrush" Color="#FFF2B63C" />
+            <SolidColorBrush x:Key="CopperHiBrush" Color="#FFF1C06B" />
+            <SolidColorBrush x:Key="CopperEdgeBrush" Color="#FFC08622" />
+            <SolidColorBrush x:Key="OnCopperBrush" Color="#FF2E1E03" />
+            <SolidColorBrush x:Key="CopperSoftBrush" Color="#FFFDECD0" />
+            <SolidColorBrush x:Key="CopperInkBrush" Color="#FF774E08" />
+            <SolidColorBrush x:Key="TagBrush" Color="#FFF2B63C" />
+            <SolidColorBrush x:Key="OnTagBrush" Color="#FF2E1E03" />
+            <SolidColorBrush x:Key="TagLineBrush" Color="#FFC08622" />
+            <SolidColorBrush x:Key="PhotoBrush" Color="#FFE3DCCB" />
+            <SolidColorBrush x:Key="DoneSoftBrush" Color="#FFE8E9EB" />
+            <SolidColorBrush x:Key="DoneInkBrush" Color="#FF454954" />
+            <SolidColorBrush x:Key="Pastille1Brush" Color="#FFE9DCC6" />
+            <SolidColorBrush x:Key="Pastille1InkBrush" Color="#FF5B4210" />
+            <SolidColorBrush x:Key="Pastille2Brush" Color="#FFD5E3EA" />
+            <SolidColorBrush x:Key="Pastille2InkBrush" Color="#FF1E4A63" />
+            <SolidColorBrush x:Key="Pastille3Brush" Color="#FFE7D8DE" />
+            <SolidColorBrush x:Key="Pastille3InkBrush" Color="#FF6A2E47" />
+            <SolidColorBrush x:Key="HaloABrush" Color="#2913204A" />
+            <SolidColorBrush x:Key="HaloBBrush" Color="#2EE9AD45" />
+            <SolidColorBrush x:Key="SuccessBrush" Color="#FF12643F" />
+            <SolidColorBrush x:Key="SuccessSoftBrush" Color="#FFE1F3E8" />
+            <SolidColorBrush x:Key="WarningBrush" Color="#FF8A4600" />
+            <SolidColorBrush x:Key="WarningSoftBrush" Color="#FFFDF0DC" />
+            <SolidColorBrush x:Key="DangerBrush" Color="#FFB42318" />
+            <SolidColorBrush x:Key="DangerSoftBrush" Color="#FFFDE8E6" />
+            <SolidColorBrush x:Key="MedalDropBrush" Color="#40774E08" />
+            <SolidColorBrush x:Key="VeilHoverBrush" Color="#99FFFFFF" />
+            <SolidColorBrush x:Key="VeilOnPrimaryBrush" Color="#24FFFFFF" />
+            <SolidColorBrush x:Key="DayColumnBrush" Color="#6BFFFFFF" />
+            <SolidColorBrush x:Key="OnlineRingBrush" Color="#2413204A" />
+            <SolidColorBrush x:Key="ChromeOnlineBrush" Color="#FF5FD69A" />
+            <BoxShadows x:Key="ShadowSm">0 1 2 0 #0F121621, 0 2 6 0 #0D121621</BoxShadows>
+            <BoxShadows x:Key="ShadowMd">0 1 2 0 #0D121621, 0 6 16 0 #12121621, 0 18 40 0 #0F121621</BoxShadows>
+            <BoxShadows x:Key="ShadowLift">0 2 4 0 #0F121621, 0 12 28 0 #1F121621</BoxShadows>
+            <BoxShadows x:Key="ShadowRaised">0 2 4 0 #0F121621, 0 18 40 0 #29121621</BoxShadows>
+            <BoxShadows x:Key="ShadowPrimary">0 6 18 0 #4713204A</BoxShadows>
+            <BoxShadows x:Key="ShadowPay">0 10 26 0 #5213204A</BoxShadows>
+            <BoxShadows x:Key="ShadowInset">inset 0 1 2 0 #0F121621</BoxShadows>
+            <SolidColorBrush x:Key="HeaderGlassBrush" Color="#C7FFFFFF" />
+            <!-- Hall plan: the screen or the stage, then the states of a seat (chosen = PrimaryBrush). -->
+            <SolidColorBrush x:Key="StageBrush" Color="#FFF2B63C" />
+            <SolidColorBrush x:Key="SeatFreeBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="SeatFreeLineBrush" Color="#FF7F8CC4" />
+            <SolidColorBrush x:Key="SeatHeldBrush" Color="#FFF6DDA6" />
+            <SolidColorBrush x:Key="SeatSoldBrush" Color="#FFD8D3C7" />
+            <SolidColorBrush x:Key="SeatSoldInkBrush" Color="#FF8E887A" />
+            <!-- Answer of the ticket check, read at arm's length. -->
+            <SolidColorBrush x:Key="AdmitBrush" Color="#FF12703F" />
+            <SolidColorBrush x:Key="RefuseBrush" Color="#FFB3261E" />
+            <SolidColorBrush x:Key="OnAdmitBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="DialogVeilBrush" Color="#66121621" />
+            <!-- Background of the entry screens (sign-in, shift, pause): the front of the cinema. -->
+            <ImageBrush x:Key="GateBrush" Source="avares://StillDeep.Examples.Cinema.Shell/Assets/marquee.webp" Stretch="UniformToFill" />
+            <SolidColorBrush x:Key="PaySecondaryBrush" Color="#24FFFFFF" />
+            <!-- Fluent's calendar in the palette's colours: card background, selected day in night blue, other months faded. -->
+            <SolidColorBrush x:Key="CalendarViewBackground" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="CalendarViewBorderBrush" Color="#1C13204A" />
+            <SolidColorBrush x:Key="CalendarViewForeground" Color="#FF121621" />
+            <SolidColorBrush x:Key="CalendarViewCalendarItemForeground" Color="#FF121621" />
+            <SolidColorBrush x:Key="CalendarViewCalendarItemRevealBackground" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="CalendarViewCalendarItemRevealBorderBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="CalendarViewOutOfScopeBackground" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="CalendarViewOutOfScopeForeground" Color="#FF898C97" />
+            <SolidColorBrush x:Key="CalendarViewNavigationButtonBackground" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="CalendarViewNavigationButtonBorderBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="CalendarViewNavigationButtonBorderBrushPointerOver" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="CalendarViewHoverBorderBrush" Color="#3813204A" />
+            <SolidColorBrush x:Key="CalendarViewPressedBorderBrush" Color="#FF13204A" />
+            <SolidColorBrush x:Key="CalendarViewSelectedBorderBrush" Color="#FF13204A" />
+            <SolidColorBrush x:Key="CalendarViewSelectedHoverBorderBrush" Color="#FF0C173B" />
+            <SolidColorBrush x:Key="CalendarViewSelectedPressedBorderBrush" Color="#FF0C173B" />
+            <SolidColorBrush x:Key="CalendarViewTodayForeground" Color="#FFFFFFFF" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="PageBrush" Color="#FF0C0F18" />
+            <SolidColorBrush x:Key="SurfaceBrush" Color="#FF141823" />
+            <SolidColorBrush x:Key="SurfaceAltBrush" Color="#FF090C14" />
+            <SolidColorBrush x:Key="SurfaceRaisedBrush" Color="#FF1B1F2D" />
+            <SolidColorBrush x:Key="TabPillBrush" Color="#FF1B1F2D" />
+            <SolidColorBrush x:Key="StoneBrush" Color="#FF2A2D36" />
+            <SolidColorBrush x:Key="LineBrush" Color="#1AD5DAEA" />
+            <SolidColorBrush x:Key="LineStrongBrush" Color="#33D5DAEA" />
+            <SolidColorBrush x:Key="EdgeBrush" Color="#FF333747" />
+            <SolidColorBrush x:Key="RuleBrush" Color="#FF565D72" />
+            <SolidColorBrush x:Key="TextBrush" Color="#FFE8EAF1" />
+            <SolidColorBrush x:Key="MutedBrush" Color="#FFA4A8B6" />
+            <SolidColorBrush x:Key="PrimaryBrush" Color="#FF8A9CD8" />
+            <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#FFA2B1E4" />
+            <SolidColorBrush x:Key="OnPrimaryBrush" Color="#FF040B22" />
+            <SolidColorBrush x:Key="FocusBrush" Color="#FF8A9CD8" />
+            <SolidColorBrush x:Key="SelectedBrush" Color="#FF19213C" />
+            <SolidColorBrush x:Key="SelectedHoverBrush" Color="#FF1F294A" />
+            <SolidColorBrush x:Key="OnSelectedBrush" Color="#FFBAC5EB" />
+            <SolidColorBrush x:Key="HighlightBrush" Color="#FF161D32" />
+            <SolidColorBrush x:Key="CopperBrush" Color="#FFEAB250" />
+            <SolidColorBrush x:Key="CopperHiBrush" Color="#FFF3C472" />
+            <SolidColorBrush x:Key="CopperEdgeBrush" Color="#FFF5C674" />
+            <SolidColorBrush x:Key="OnCopperBrush" Color="#FF2E1E03" />
+            <SolidColorBrush x:Key="CopperSoftBrush" Color="#FF402F12" />
+            <SolidColorBrush x:Key="CopperInkBrush" Color="#FFFBD89A" />
+            <SolidColorBrush x:Key="TagBrush" Color="#FFEAB250" />
+            <SolidColorBrush x:Key="OnTagBrush" Color="#FF2E1E03" />
+            <SolidColorBrush x:Key="TagLineBrush" Color="#FFF5C674" />
+            <SolidColorBrush x:Key="PhotoBrush" Color="#FF2A2D36" />
+            <SolidColorBrush x:Key="DoneSoftBrush" Color="#FF21242E" />
+            <SolidColorBrush x:Key="DoneInkBrush" Color="#FFB2B6C1" />
+            <SolidColorBrush x:Key="Pastille1Brush" Color="#FF4A3D27" />
+            <SolidColorBrush x:Key="Pastille1InkBrush" Color="#FFF2DDB0" />
+            <SolidColorBrush x:Key="Pastille2Brush" Color="#FF22394A" />
+            <SolidColorBrush x:Key="Pastille2InkBrush" Color="#FFC4DDEC" />
+            <SolidColorBrush x:Key="Pastille3Brush" Color="#FF48283A" />
+            <SolidColorBrush x:Key="Pastille3InkBrush" Color="#FFF0CFDD" />
+            <SolidColorBrush x:Key="HaloABrush" Color="#1A8A9CD8" />
+            <SolidColorBrush x:Key="HaloBBrush" Color="#12EAB250" />
+            <SolidColorBrush x:Key="SuccessBrush" Color="#FF5FD69A" />
+            <SolidColorBrush x:Key="SuccessSoftBrush" Color="#FF0F3324" />
+            <SolidColorBrush x:Key="WarningBrush" Color="#FFF7BE55" />
+            <SolidColorBrush x:Key="WarningSoftBrush" Color="#FF3A2A0B" />
+            <SolidColorBrush x:Key="DangerBrush" Color="#FFFF8A80" />
+            <SolidColorBrush x:Key="DangerSoftBrush" Color="#FF3D1714" />
+            <SolidColorBrush x:Key="MedalDropBrush" Color="#66000000" />
+            <SolidColorBrush x:Key="VeilHoverBrush" Color="#0DFFFFFF" />
+            <SolidColorBrush x:Key="VeilOnPrimaryBrush" Color="#1F040B22" />
+            <SolidColorBrush x:Key="DayColumnBrush" Color="#06FFFFFF" />
+            <SolidColorBrush x:Key="OnlineRingBrush" Color="#2E8A9CD8" />
+            <SolidColorBrush x:Key="ChromeOnlineBrush" Color="#FF5FD69A" />
+            <BoxShadows x:Key="ShadowSm">0 1 2 0 #4D000000, 0 2 6 0 #33000000</BoxShadows>
+            <BoxShadows x:Key="ShadowMd">0 1 2 0 #4D000000, 0 6 16 0 #47000000, 0 18 40 0 #38000000</BoxShadows>
+            <BoxShadows x:Key="ShadowLift">0 2 4 0 #4D000000, 0 12 28 0 #66000000</BoxShadows>
+            <BoxShadows x:Key="ShadowRaised">0 2 4 0 #4D000000, 0 18 40 0 #80000000</BoxShadows>
+            <BoxShadows x:Key="ShadowPrimary">0 6 18 0 #59000000</BoxShadows>
+            <BoxShadows x:Key="ShadowPay">0 10 26 0 #66000000</BoxShadows>
+            <BoxShadows x:Key="ShadowInset">inset 0 1 2 0 #59000000</BoxShadows>
+            <SolidColorBrush x:Key="HeaderGlassBrush" Color="#C7141823" />
+            <!-- Hall plan: the screen or the stage, then the states of a seat (chosen = PrimaryBrush). -->
+            <SolidColorBrush x:Key="StageBrush" Color="#FFF2B63C" />
+            <SolidColorBrush x:Key="SeatFreeBrush" Color="#FF20284A" />
+            <SolidColorBrush x:Key="SeatFreeLineBrush" Color="#FF7C8AD0" />
+            <SolidColorBrush x:Key="SeatHeldBrush" Color="#FF6A4C14" />
+            <SolidColorBrush x:Key="SeatSoldBrush" Color="#FF2A2D3A" />
+            <SolidColorBrush x:Key="SeatSoldInkBrush" Color="#FF6F7386" />
+            <!-- Answer of the ticket check, read at arm's length. -->
+            <SolidColorBrush x:Key="AdmitBrush" Color="#FF12703F" />
+            <SolidColorBrush x:Key="RefuseBrush" Color="#FFB3261E" />
+            <SolidColorBrush x:Key="OnAdmitBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="DialogVeilBrush" Color="#99000000" />
+            <ImageBrush x:Key="GateBrush" Source="avares://StillDeep.Examples.Cinema.Shell/Assets/marquee.webp" Stretch="UniformToFill" />
+            <SolidColorBrush x:Key="PaySecondaryBrush" Color="#1F040B22" />
+            <!-- Fluent's calendar in the palette's colours: card background, selected day in night blue, other months faded. -->
+            <SolidColorBrush x:Key="CalendarViewBackground" Color="#FF1B1F2D" />
+            <SolidColorBrush x:Key="CalendarViewBorderBrush" Color="#1AD5DAEA" />
+            <SolidColorBrush x:Key="CalendarViewForeground" Color="#FFE8EAF1" />
+            <SolidColorBrush x:Key="CalendarViewCalendarItemForeground" Color="#FFE8EAF1" />
+            <SolidColorBrush x:Key="CalendarViewCalendarItemRevealBackground" Color="#FF1B1F2D" />
+            <SolidColorBrush x:Key="CalendarViewCalendarItemRevealBorderBrush" Color="#00000000" />
+            <SolidColorBrush x:Key="CalendarViewOutOfScopeBackground" Color="#FF1B1F2D" />
+            <SolidColorBrush x:Key="CalendarViewOutOfScopeForeground" Color="#FF6D7180" />
+            <SolidColorBrush x:Key="CalendarViewNavigationButtonBackground" Color="#00000000" />
+            <SolidColorBrush x:Key="CalendarViewNavigationButtonBorderBrush" Color="#00000000" />
+            <SolidColorBrush x:Key="CalendarViewNavigationButtonBorderBrushPointerOver" Color="#00000000" />
+            <SolidColorBrush x:Key="CalendarViewHoverBorderBrush" Color="#33D5DAEA" />
+            <SolidColorBrush x:Key="CalendarViewPressedBorderBrush" Color="#FF8A9CD8" />
+            <SolidColorBrush x:Key="CalendarViewSelectedBorderBrush" Color="#FF8A9CD8" />
+            <SolidColorBrush x:Key="CalendarViewSelectedHoverBorderBrush" Color="#FFA2B1E4" />
+            <SolidColorBrush x:Key="CalendarViewSelectedPressedBorderBrush" Color="#FFA2B1E4" />
+            <SolidColorBrush x:Key="CalendarViewTodayForeground" Color="#FF040B22" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

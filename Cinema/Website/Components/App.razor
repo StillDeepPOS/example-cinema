@@ -1,0 +1,27 @@
+@inject IOptions<SiteOptions> Options
+<!DOCTYPE html>
+<html lang="@SiteLanguage.Tag">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="@BaseHref" />
+    <link rel="icon" type="image/svg+xml" href="stilldeep-light.svg" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/svg+xml" href="stilldeep-dark.svg" media="(prefers-color-scheme: dark)" />
+    <link rel="stylesheet" href="@Assets["theme.css"]" />
+    <link rel="stylesheet" href="@Assets["site.css"]" />
+    <HeadOutlet />
+</head>
+
+<body>
+    <Routes />
+</body>
+
+</html>
+
+@code {
+    /// <summary>
+    /// Base path of the website (<c>Ticketing:PathBase</c>): every link of the pages is relative to it.
+    /// </summary>
+    private string BaseHref => (Options.Value.PathBase ?? string.Empty).TrimEnd('/') + "/";
+}

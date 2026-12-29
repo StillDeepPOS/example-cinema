@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Everything that talks to StillDeep lives here, and nothing else does: no window, no control, no WinForms reference.
+    Each class is one topic of the point of sale (employees, shift, catalog, sale, customers, shows, door, online tickets) and
+    each method is one call of the public contract (StillDeep.Intelligence.Client). Read this project first.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SimpleCinema.Core</RootNamespace>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Starts the register inside this process (StillDeepPost.StartAsync only). -->
+    <PackageReference Include="StillDeep.Pos.Lib" />
+    <!-- The public contract: one client per service (Sales, Shift, Catalog...). -->
+    <PackageReference Include="StillDeep.Intelligence.Client" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="@Lang.Culture.TwoLetterISOLanguageName">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StillDeep Cinema</title>
+    <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+    <h1><a href="/">StillDeep Cinema</a></h1>
+    <Router AppAssembly="typeof(App).Assembly">
+        <Found Context="page"><RouteView RouteData="page" /></Found>
+    </Router>
+</body>
+</html>

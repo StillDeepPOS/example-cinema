@@ -1,0 +1,19 @@
+@* Poster drawn from the title, and the catalogue's picture over it: without a picture, the drawn one shows. *@
+<div class="poster tone-@(Tone) @Class" role="img" aria-label="@T($"Affiche : {Event.DisplayName}", $"Poster: {Event.DisplayName}")">
+    <span aria-hidden="true">@Event.DisplayName</span>
+    @if (Event.ImageUrl.Length > 0)
+    {
+        <img src="poster/@Event.EventId" alt="" loading="@(Eager ? "eager" : "lazy")" />
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public ScheduledEvent Event { get; set; } = null!;
+
+    [Parameter] public string? Class { get; set; }
+
+    /// <summary>First poster of the page: loaded at once.</summary>
+    [Parameter] public bool Eager { get; set; }
+
+    private int Tone => Event.EventId.Length == 0 ? 1 : (Event.EventId[^1] % 4) + 1;
+}

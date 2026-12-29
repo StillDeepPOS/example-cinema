@@ -1,0 +1,48 @@
+<shell:PosView xmlns="https://github.com/avaloniaui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:shell="using:StillDeep.Examples.Cinema.Shell"
+               xmlns:ui="using:StillDeep.Examples.Cinema.Shell.Ui"
+               x:Class="StillDeep.Examples.Cinema.Shell.Views.HallPanel">
+    <!-- Hall of a showing: its seats, its prices, and the button that puts the tickets in the cart. -->
+    <shell:PosView.Styles>
+        <Style Selector="Button.count">
+            <Setter Property="Width" Value="46" />
+            <Setter Property="Height" Value="46" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="Padding" Value="0" />
+        </Style>
+    </shell:PosView.Styles>
+
+    <DockPanel>
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*" ColumnSpacing="12" Margin="0,0,0,8">
+            <Button x:Name="BackButton" Classes="action" VerticalAlignment="Center" Click="OnBack">
+                <StackPanel Classes="btn"><ui:Icon Kind="retour" Size="16" /><TextBlock x:Name="BackText" /></StackPanel>
+            </Button>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock x:Name="HallTitle" Classes="title" FontSize="20" TextTrimming="CharacterEllipsis" />
+                <TextBlock x:Name="HallWhen" Classes="muted" TextWrapping="Wrap" />
+            </StackPanel>
+        </Grid>
+        <WrapPanel x:Name="Sections" DockPanel.Dock="Top" ItemSpacing="8" LineSpacing="8" Margin="0,0,0,8" />
+        <Border Classes="card" DockPanel.Dock="Bottom" Padding="16,10" Margin="0,12,2,12">
+            <StackPanel Spacing="10">
+                <ui:FillWrapPanel x:Name="Tiers" MinItemWidth="205" ItemSpacing="18" LineSpacing="8" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="Subtotal" Classes="strong" FontSize="17" />
+                        <TextBlock x:Name="Guide" Classes="muted" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Button x:Name="AddButton" Grid.Column="1" Classes="primary big" VerticalAlignment="Center" Click="OnAdd">
+                        <StackPanel Classes="btn"><ui:Icon Kind="billet" Size="18" /><TextBlock x:Name="AddText" /></StackPanel>
+                    </Button>
+                </Grid>
+            </StackPanel>
+        </Border>
+        <Panel>
+            <ScrollViewer x:Name="PlanScroll" HorizontalScrollBarVisibility="Disabled">
+                <ui:SeatPlan x:Name="Plan" Margin="4,4,14,8" />
+            </ScrollViewer>
+            <TextBlock x:Name="OpenSeating" Classes="muted" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" />
+        </Panel>
+    </DockPanel>
+</shell:PosView>

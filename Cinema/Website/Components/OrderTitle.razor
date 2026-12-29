@@ -1,0 +1,23 @@
+@* Show, day, hour and hall of an order, as its tickets carry them (CartLine.admission). *@
+@inject ShowPost Post
+
+@if (Admission is { } admission)
+{
+    <h2>@admission.EventName</h2>
+    <p class="when">
+        @if (Post.Contract is { } contract)
+        {
+            @When(contract.Wall(admission.StartsAt))
+        }
+        @if (admission.VenueName.Length > 0)
+        {
+            <text> · @admission.VenueName</text>
+        }
+    </p>
+}
+
+@code {
+    [Parameter, EditorRequired] public Cart Cart { get; set; } = null!;
+
+    private TicketingLineAdmission? Admission => Cart.Lines.Select(l => l.Admission).FirstOrDefault(a => a is not null);
+}

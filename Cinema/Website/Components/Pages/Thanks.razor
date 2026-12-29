@@ -1,0 +1,34 @@
+@page "/thanks/{Token:guid}"
+@inject Orders Orders
+@inject IOptions<SiteOptions> Options
+
+<PageTitle>@T("Merci", "Thank you") — @Options.Value.Name</PageTitle>
+<HeadContent><meta name="robots" content="noindex" /></HeadContent>
+
+@if (Orders.Find(Token) is { State: OrderState.Paid } order)
+{
+    <div class="wrap narrow">
+        <h1>@T("Merci, vos places sont à vous", "Thank you, your seats are yours")</h1>
+        <section class="panel">
+            <OrderTitle Cart="order.Cart" />
+            <p class="invoice">@T("Commande", "Order") <strong>@order.InvoiceNumber</strong></p>
+            <OrderSummary Cart="order.Cart" />
+            <p>@T($"Payé par la carte se terminant par {order.CardLastFour}.", $"Paid with the card ending in {order.CardLastFour}.")</p>
+            <p><a class="button" href="tickets/@Token">@T("Télécharger mes billets (PDF)", "Download my tickets (PDF)")</a></p>
+            <p class="muted">@T("Présentez le code de chaque billet à l'entrée, sur votre téléphone ou imprimé. Billets perdus ? La billetterie les retrouve avec ce numéro.", "Show the code of each ticket at the door, on your phone or printed. Lost tickets? The box office finds them with this number.")</p>
+        </section>
+        <p><a class="button ghost" href="./">@T("Retour au programme", "Back to the programme")</a></p>
+    </div>
+}
+else
+{
+    <section class="wrap panel notice">
+        <h1>@T("Commande introuvable", "Order not found")</h1>
+        <p>@Messages.Explain("order_unknown")</p>
+        <p><a class="button" href="./">@T("Voir le programme", "See the programme")</a></p>
+    </section>
+}
+
+@code {
+    [Parameter] public Guid Token { get; set; }
+}

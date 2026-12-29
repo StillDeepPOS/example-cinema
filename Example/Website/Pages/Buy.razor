@@ -1,0 +1,185 @@
+@page "/buy"
+@inject StillDeepPost Post
+
+@* Three states of one page: choose the tickets, check the total and pay, done. *@
+@if (_refused is not null)
+{
+    <p class="refused">@_refused</p>
+}
+
+@if (_sold is not null)
+{
+    <h2>@Lang.T("Merci, vos places sont à vous", "Thank you, your seats are yours")</h2>
+    <p>@Lang.T($"Facture {_sold.ReceiptNumber}", $"Invoice {_sold.ReceiptNumber}") · @Post.Format.Money(_sold.GrandTotal)</p>
+    <p><a href="/tickets/@_sold.TransactionId">@Lang.T("Télécharger les billets (PDF)", "Download the tickets (PDF)")</a></p>
+}
+else if (_held is not null || CartId is not null)
+{
+    <h2>@Lang.T("Votre commande", "Your order")</h2>
+    @if (_held is not null)
+    {
+        <table>
+            @foreach (CartLine line in _held.Lines)
+            {
+                <tr>
+                    <td>
+                        @Post.Format.Quantity(line.Quantity, line.SaleUnit) × @line.DisplayName
+                        @if (line.Admission is { } ticket)
+                        {
+                            <br /><small>@Post.Format.DateTimeLabel(ticket.StartsAt) · @ticket.VenueName</small>
+                            @if (ticket.Seats.Count > 0)
+                            {
+                                <br /><small>@Lang.T("Sièges :", "Seats:") @string.Join(", ", ticket.Seats.Select(s => s.Label))</small>
+                            }
+                        }
+                    </td>
+                    <td>@Post.Format.Money(line.ShownSubtotal)</td>
+                </tr>
+            }
+            <tr><td>@Lang.T("Taxes", "Taxes")</td><td>@Post.Format.Money(_held.TaxTotal)</td></tr>
+            <tr><th>@Lang.T("Total", "Total")</th><th>@Post.Format.Money(_held.GrandTotal)</th></tr>
+        </table>
+    }
+    <form method="post" @formname="pay" @onsubmit="PayAsync">
+        <AntiforgeryToken />
+        <input type="hidden" name="CartId" value="@(_held?.CartId ?? CartId)" />
+        @if (_held is not null || Post.Online.Holds(CartId))
+        {
+            <button>@Lang.T("Payer (démo : aucune carte débitée)", "Pay (demo: no card is charged)")</button>
+        }
+    </form>
+}
+else if (_time is { Showing: { } showing })
+{
+    <h2>@_time.Show.DisplayName</h2>
+    <p>@Post.Format.DateTimeLabel(showing.StartsAt) · @showing.RoomLabel</p>
+    @if (showing.Sections.Count > 1)
+    {
+        <div class="grid">
+            @foreach (TicketingShowingSection section in showing.Sections)
+            {
+                <a class="@(section == _section ? "on" : null)" href="/buy?showing=@showing.ScheduleId&section=@section.SectionId"><b>@section.Name</b></a>
+            }
+        </div>
+    }
+    <form method="post" @formname="hold" @onsubmit="HoldAsync">
+        <AntiforgeryToken />
+        @if (_section is not null)
+        {
+            <h3>@_section.Name</h3>
+        }
+        @foreach (TicketingShowingPrice price in Shows.Prices(showing, _section))
+        {
+            <label>@price.Label @Post.Format.Money(price.Amount) <input type="number" name="tier-@price.TierId" min="0" max="10" value="0" /></label>
+        }
+        @if (_rows.Count > 0)
+        {
+            <p>@Lang.T("Un siège par billet :", "One seat per ticket:")</p>
+            <div class="hall">
+                @foreach (IGrouping<string, Seat> row in _rows)
+                {
+                    <div>
+                        <b>@row.Key</b>
+                        @foreach (Seat seat in row)
+                        {
+                            <label><input type="checkbox" name="seat" value="@seat.SeatId" disabled="@(seat.Status != SeatStatus.Available)" />@seat.SeatNumber</label>
+                        }
+                    </div>
+                }
+            </div>
+        }
+        <button>@Lang.T("Continuer", "Continue")</button>
+    </form>
+}
+<p><a href="/">@Lang.T("Retour au programme", "Back to the programme")</a></p>
+
+@code {
+    [SupplyParameterFromQuery(Name = "showing")] private string? ShowingId { get; set; }
+    [SupplyParameterFromQuery(Name = "section")] private string? SectionId { get; set; }
+    [SupplyParameterFromForm(FormName = "pay")] private string? CartId { get; set; }
+
+    [CascadingParameter] private HttpContext Http { get; set; } = null!;
+
+    private ShowTime? _time;
+    private TicketingShowingSection? _section;
+    private IReadOnlyList<IGrouping<string, Seat>> _rows = [];
+    private Cart? _held;
+    private Transaction? _sold;
+    private string? _refused;
+
+    /// <summary>
+    /// Each click is a new request: the showing, or the order held, is read again first. A form is only received by a page that
+    /// draws it.
+    /// </summary>
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            if (CartId is not null)
+            {
+                _held = await Post.Online.HeldAsync(CartId);
+                return;
+            }
+            _time = (await Post.Shows.OnSaleAsync()).FirstOrDefault(s => s.Showing.ScheduleId == ShowingId);
+            if (_time is null)
+            {
+                _refused = Lang.T("Cette séance n'est plus en vente.", "This showing is no longer on sale.");
+                return;
+            }
+            _section = _time.Showing.Sections.FirstOrDefault(s => s.SectionId == SectionId) ?? _time.Showing.Sections.FirstOrDefault();
+            if (_section is { Assigned: true }) _rows = await Post.Shows.SeatsAsync(_time.Showing.ScheduleId, _section.SectionId);
+        }
+        catch (RpcException ex)
+        {
+            _refused = Post.Explain(ex);
+        }
+    }
+
+    /// <summary>The seats are held for the visitor, and the engine gives the taxes and the total.</summary>
+    private async Task HoldAsync()
+    {
+        if (_time is null) return;
+        Dictionary<string, int> tickets = Shows.Prices(_time.Showing, _section).ToDictionary(p => p.TierId,
+            p => int.TryParse(Http.Request.Form[$"tier-{p.TierId}"], NumberStyles.None, CultureInfo.InvariantCulture, out int count) ? Math.Min(count, 10) : 0);
+        string[] seats = [.. Http.Request.Form["seat"].OfType<string>()];
+        if (tickets.Values.Sum() == 0 || (_rows.Count > 0 && seats.Length != tickets.Values.Sum()))
+        {
+            _refused = Lang.T("Choisissez vos billets, et un siège par billet dans une salle numérotée.", "Choose your tickets, and one seat per ticket in a numbered hall.");
+            return;
+        }
+        try
+        {
+            _held = await Post.Online.HoldAsync(_time.Showing, _section?.SectionId ?? string.Empty, tickets, seats);
+        }
+        catch (RpcException ex)
+        {
+            _refused = Post.Explain(ex);
+        }
+    }
+
+    /// <summary>
+    /// Until the sale is completed the button stays: pressed again, it finishes the same payment (the card is charged once).
+    /// </summary>
+    private async Task PayAsync()
+    {
+        _refused = null;
+        try
+        {
+            // Your payment provider charges the card here, for the total of the cart, and gives its approval number.
+            _sold = await Post.Online.PayAsync(CartId ?? string.Empty, () => Task.FromResult("DEMO-" + Guid.NewGuid().ToString("N")[..8]));
+            if (_sold is null)
+            {
+                _refused = Lang.T("Votre commande n'est pas encore terminée. Appuyez de nouveau sur Payer : votre carte n'est jamais débitée deux fois.",
+                    "Your order is not completed yet. Press Pay again: your card is never charged twice.");
+            }
+        }
+        catch (RpcException ex)
+        {
+            _refused = Post.Explain(ex);
+        }
+        catch (KeyNotFoundException)
+        {
+            _refused = Lang.T("Cette commande n'est plus retenue. Recommencez.", "This order is no longer held. Start again.");
+        }
+    }
+}

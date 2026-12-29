@@ -1,0 +1,13 @@
+<shell:PosView xmlns="https://github.com/avaloniaui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:shell="using:StillDeep.Examples.Cinema.Shell"
+               x:Class="StillDeep.Examples.Cinema.Shell.Views.ShowingsView">
+    <!-- Today's showings in the order they start, for whoever stands at the doors: hour, film, hall, tickets sold. -->
+    <DockPanel MaxWidth="900">
+        <TextBlock x:Name="Heading" DockPanel.Dock="Top" Classes="title" FontSize="22" Margin="4,0,0,4" />
+        <TextBlock x:Name="Empty" DockPanel.Dock="Top" Classes="muted" Margin="4,8" IsVisible="False" />
+        <ScrollViewer>
+            <StackPanel x:Name="Rows" Spacing="8" Margin="2,6,14,16" />
+        </ScrollViewer>
+    </DockPanel>
+</shell:PosView>

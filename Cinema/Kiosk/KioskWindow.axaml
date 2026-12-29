@@ -1,0 +1,105 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="using:StillDeep.Examples.Cinema.Shell.Ui"
+        x:Class="StillDeep.Examples.Cinema.Kiosk.KioskWindow"
+        Width="1280" Height="800" MinWidth="720" MinHeight="600" WindowState="FullScreen"
+        WindowStartupLocation="CenterScreen"
+        Icon="avares://StillDeep.Examples.Cinema.Shell/Assets/stilldeep.ico">
+    <!--
+      Kiosk: a band (store, language, start over) over the page of the purchase; over them, the welcome screen, the terminal
+      and « are you still there? ». Everything is enlarged for the finger: the pages are the same as at the counter.
+    -->
+    <Window.Styles>
+        <Style Selector="Panel.veil">
+            <Setter Property="Background" Value="{DynamicResource PageBrush}" />
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="Panel.veil TextBlock">
+            <Setter Property="TextAlignment" Value="Center" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <!-- The welcome screen is written over the photo of the marquee, in light and dark alike. -->
+        <Style Selector="Button.welcome">
+            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Background" Value="{DynamicResource GateBrush}" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="Button.welcome:pointerover, Button.welcome:pressed">
+            <Setter Property="RenderTransform" Value="none" />
+        </Style>
+        <Style Selector="Border.welcome-poster">
+            <Setter Property="Width" Value="150" />
+            <Setter Property="Height" Value="225" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="ClipToBounds" Value="True" />
+            <Setter Property="Background" Value="{DynamicResource PhotoBrush}" />
+            <Setter Property="BoxShadow" Value="{DynamicResource ShadowRaised}" />
+        </Style>
+    </Window.Styles>
+
+    <LayoutTransformControl x:Name="Zoom">
+        <Panel>
+            <DockPanel Margin="24,18,24,0">
+                <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12" Margin="0,0,0,16">
+                    <ui:ShowMark Size="{DynamicResource HeaderLogoSize}" VerticalAlignment="Center" />
+                    <TextBlock x:Name="Store" Grid.Column="1" Classes="title" VerticalAlignment="Center" />
+                    <Button x:Name="LanguageButton" Grid.Column="2" Classes="big" Click="OnLanguage" />
+                    <Button x:Name="RestartButton" Grid.Column="3" Classes="big" Click="OnRestart">
+                        <StackPanel Classes="btn"><ui:Icon Kind="fermer" Size="16" /><TextBlock x:Name="RestartText" /></StackPanel>
+                    </Button>
+                </Grid>
+                <Border x:Name="NoticeBanner" DockPanel.Dock="Top" Classes="banner warn" Margin="0,0,0,12" IsVisible="False">
+                    <TextBlock x:Name="NoticeText" TextWrapping="Wrap" />
+                </Border>
+                <ContentControl x:Name="Page" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+            </DockPanel>
+
+            <Panel x:Name="End" Classes="veil">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14" MaxWidth="620">
+                    <TextBlock x:Name="EndTitle" Classes="h1" FontSize="38" />
+                    <TextBlock x:Name="EndNumber" Classes="strong" FontSize="20" />
+                    <TextBlock x:Name="EndText" FontSize="18" />
+                    <Button x:Name="EndButton" Classes="primary big" HorizontalAlignment="Center" Margin="0,12,0,0" Click="OnRestart" />
+                </StackPanel>
+            </Panel>
+
+            <Panel x:Name="Terminal" Classes="veil">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="16" MaxWidth="560">
+                    <ui:Icon Kind="carte" Size="96" HorizontalAlignment="Center" />
+                    <TextBlock x:Name="TerminalText" Classes="h1" />
+                    <ProgressBar IsIndeterminate="True" Height="6" />
+                    <TextBlock x:Name="TerminalDemo" Classes="muted" />
+                </StackPanel>
+            </Panel>
+
+            <Panel x:Name="StillThere" Classes="veil">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12" MaxWidth="560">
+                    <TextBlock x:Name="StillThereTitle" Classes="h1" FontSize="34" />
+                    <TextBlock x:Name="StillThereText" Classes="muted" FontSize="18" />
+                    <TextBlock x:Name="StillThereCount" Classes="h1" FontSize="64" />
+                </StackPanel>
+            </Panel>
+
+            <Button x:Name="Welcome" Classes="welcome" Click="OnWelcome">
+                <Border Background="{DynamicResource DialogVeilBrush}">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="26" Margin="24">
+                        <ui:ShowMark Size="84" HorizontalAlignment="Center" />
+                        <StackPanel Spacing="4">
+                            <TextBlock x:Name="WelcomeTitle" Text="Achetez vos billets ici" Classes="h1" FontSize="40" Foreground="{DynamicResource OnAdmitBrush}" TextAlignment="Center" TextWrapping="Wrap" />
+                            <TextBlock x:Name="WelcomeTitleEnglish" Text="Buy your tickets here" Classes="title" FontSize="26" Foreground="{DynamicResource CopperBrush}" TextAlignment="Center" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel x:Name="Posters" Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center" />
+                        <Border x:Name="WelcomeTouch" Classes="tag" Padding="26,12" HorizontalAlignment="Center">
+                            <TextBlock Text="Touchez l'écran  ·  Touch the screen" FontSize="20" />
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Button>
+        </Panel>
+    </LayoutTransformControl>
+</Window>

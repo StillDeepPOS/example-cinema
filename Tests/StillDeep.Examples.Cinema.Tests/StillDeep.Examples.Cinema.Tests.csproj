@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Guards of the example screens: read the sources and the screen logic of the desktop posts (Shell, Screen), on a
+    simulated contract link. No engine, no database, no server.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <!-- Same target as the desktop Shell it references (Directory.Build.props, DeskWindows). -->
+    <TargetFramework Condition=" '$(DeskWindows)' == 'true' ">net11.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Headless" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Cinema\Lib\Shell\StillDeep.Examples.Cinema.Shell.csproj" />
+    <ProjectReference Include="..\..\Cinema\Lib\Screen\StillDeep.Examples.Cinema.Screen.csproj" />
+    <ProjectReference Include="..\..\Cinema\BoxOffice\StillDeep.Examples.Cinema.BoxOffice.csproj" />
+    <ProjectReference Include="..\..\Cinema\Concession\StillDeep.Examples.Cinema.Concession.csproj" />
+    <ProjectReference Include="..\..\Cinema\Kiosk\StillDeep.Examples.Cinema.Kiosk.csproj" />
+    <ProjectReference Include="..\..\Cinema\Usher\StillDeep.Examples.Cinema.Usher.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\Cinema\BoxOffice\pos.json" Link="pos.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

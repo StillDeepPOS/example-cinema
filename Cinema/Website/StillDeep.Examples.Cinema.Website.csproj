@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!--
+    Ticketing website: a web_storefront post linked in process (Pos.Lib), pages rendered on the server without a circuit
+    nor a script. Programme, seats, order and payment go through the post's public contract (SiteContract); Pos.Lib only
+    starts the post (ShowPost).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Lib\Common\StillDeep.Examples.Cinema.Common.csproj" />
+    <PackageReference Include="StillDeep.Pos.Lib" />
+    <!-- Public contract on the direct link of the website's post (SiteContract). -->
+    <PackageReference Include="StillDeep.Intelligence.Client" />
+    <InternalsVisibleTo Include="StillDeep.Examples.Cinema.Website.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Update="pos.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\demo\demo-identity.enc" Link="demo-identity.enc" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

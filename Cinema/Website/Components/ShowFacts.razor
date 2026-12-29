@@ -1,0 +1,27 @@
+@* Rating, running time and genres, then the cast, as the catalogue holds them. *@
+<p class="facts">
+    @if (Event.RatingLabel.Length > 0)
+    {
+        <span class="rating">@Event.RatingLabel</span>
+    }
+    @if (Event.DurationMinutes > 0)
+    {
+        <span>@Duration(Event.DurationMinutes)</span>
+    }
+    @if (Event.Genres.Length > 0)
+    {
+        <span>@Event.Genres</span>
+    }
+</p>
+@if (Event.MinimumAge > 0)
+{
+    <p class="age">@T($"{Event.MinimumAge} ans et plus. Une pièce d'identité peut être demandée à l'entrée.", $"{Event.MinimumAge} and over. Photo ID may be requested at the door.")</p>
+}
+@if (Event.CastNames.Length > 0)
+{
+    <p class="muted">@T("Avec", "With") @Event.CastNames</p>
+}
+
+@code {
+    [Parameter, EditorRequired] public ScheduledEvent Event { get; set; } = null!;
+}

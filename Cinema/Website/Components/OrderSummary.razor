@@ -1,0 +1,31 @@
+@* Lines, seats, taxes and total, as the engine gives them; nothing is added up here. *@
+<table class="summary">
+    <tbody>
+        @foreach (CartLine line in Cart.Lines.Where(l => l.ParentLineId.Length == 0 && !l.HiddenOnReceipt))
+        {
+            <tr>
+                <td>
+                    @ScreenFormat.Units(line.Quantity).ToString("0", Current) × @line.DisplayName
+                    @if (line.Admission is { Seats.Count: > 0 } admission)
+                    {
+                        <span class="muted">@(admission.Seats.Count == 1 ? T("Siège", "Seat") : T("Sièges", "Seats")) @string.Join(", ", admission.Seats.Select(s => s.Label))</span>
+                    }
+                </td>
+                <td class="amount">@Money(line.ShownSubtotal)</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr><td>@T("Sous-total", "Subtotal")</td><td class="amount">@Money(Cart.Subtotal)</td></tr>
+        @if (Cart.DiscountTotal is { Cents: not 0 })
+        {
+            <tr><td>@T("Rabais", "Discount")</td><td class="amount">−@Money(Cart.DiscountTotal)</td></tr>
+        }
+        <tr><td>Taxes</td><td class="amount">@Money(Cart.TaxTotal)</td></tr>
+        <tr class="total"><td>Total</td><td class="amount">@Money(Cart.GrandTotal)</td></tr>
+    </tfoot>
+</table>
+
+@code {
+    [Parameter, EditorRequired] public Cart Cart { get; set; } = null!;
+}

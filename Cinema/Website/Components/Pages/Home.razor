@@ -1,0 +1,83 @@
+@page "/"
+@inject Programme Programme
+@inject IOptions<SiteOptions> Options
+
+<PageTitle>@T("Films et horaires", "Films and showtimes") — @Options.Value.Name</PageTitle>
+<HeadContent><meta name="description" content="@T("Films à l'affiche, horaires et billets en ligne.", "Films now playing, showtimes and online tickets.")" /></HeadContent>
+
+<section class="hero">
+    <div class="wrap">
+        <h1>@T("À l'affiche", "Now playing")</h1>
+        <p>@T("Choisissez un jour, une séance, puis vos sièges.", "Pick a day, a showing, then your seats.")</p>
+    </div>
+</section>
+
+@if (_films is null)
+{
+    <section class="wrap panel notice">
+        <h2>@T("La billetterie ouvre dans un instant", "Online ticketing opens in a moment")</h2>
+        <p>@T("Rafraîchissez la page dans quelques secondes.", "Refresh the page in a few seconds.")</p>
+    </section>
+}
+else if (_days.Count == 0)
+{
+    <section class="wrap panel notice"><p>@T("Aucune séance en vente pour le moment.", "No showing on sale right now.")</p></section>
+}
+else
+{
+    <nav class="wrap days" aria-label="@T("Jours", "Days")">
+        @foreach (DateOnly day in _days)
+        {
+            <a href="./?date=@day.ToString("O", CultureInfo.InvariantCulture)" class="@(day == _day ? "on" : null)" aria-current="@(day == _day ? "date" : null)">
+                <span>@Programme.DayLabel(day)</span>
+                <strong>@day.ToString(IsEnglish ? "MMM d" : "d MMM", Current)</strong>
+            </a>
+        }
+    </nav>
+    <div class="wrap films">
+        @foreach (ProgrammeItem film in _films)
+        {
+            <article class="film">
+                <ShowPoster Event="film.Event" Eager="ReferenceEquals(film, _films[0])" />
+                <div>
+                    <h2>@film.Event.DisplayName</h2>
+                    <ShowFacts Event="film.Event" />
+                    <p class="synopsis">@film.Event.Description</p>
+                    <div class="showings">
+                        @foreach (EventSchedule showing in film.Showings)
+                        {
+                            <ShowingLink Showing="showing" />
+                        }
+                    </div>
+                </div>
+            </article>
+        }
+    </div>
+}
+
+@code {
+    [SupplyParameterFromQuery(Name = "date")] public string? Date { get; set; }
+
+    private IReadOnlyList<DateOnly> _days = [];
+    private DateOnly _day;
+
+    /// <summary>The films of the day, each with its showings of that day; null while the programme cannot be read.</summary>
+    private IReadOnlyList<ProgrammeItem>? _films;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            IReadOnlyList<ProgrammeItem> all = await Programme.ReadAsync(CancellationToken.None);
+            _days = [.. all.SelectMany(f => f.Showings).Select(Programme.DayOf).Distinct().Order()];
+            _day = DateOnly.TryParseExact(Date, "O", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateOnly asked) && _days.Contains(asked) ? asked : _days.FirstOrDefault();
+            _films = [.. all
+                .Select(f => f with { Showings = [.. f.Showings.Where(s => Programme.DayOf(s) == _day)] })
+                .Where(f => f.Showings.Count > 0)];
+        }
+        catch (Exception ex) when (Programme.Unreachable(ex))
+        {
+            _films = null;
+        }
+    }
+}

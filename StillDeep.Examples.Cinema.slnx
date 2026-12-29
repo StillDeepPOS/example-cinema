@@ -1,0 +1,29 @@
+<Solution>
+  <Folder Name="/Cinema/">
+    <Project Path="Cinema/BoxOffice/StillDeep.Examples.Cinema.BoxOffice.csproj" />
+    <Project Path="Cinema/Concession/StillDeep.Examples.Cinema.Concession.csproj" />
+    <Project Path="Cinema/Kiosk/StillDeep.Examples.Cinema.Kiosk.csproj" />
+    <Project Path="Cinema/Usher/StillDeep.Examples.Cinema.Usher.csproj" />
+    <Project Path="Cinema/Website/StillDeep.Examples.Cinema.Website.csproj" />
+  </Folder>
+  <Folder Name="/Cinema/Lib/">
+    <Project Path="Cinema/Lib/Common/StillDeep.Examples.Cinema.Common.csproj" />
+    <Project Path="Cinema/Lib/Screen/StillDeep.Examples.Cinema.Screen.csproj" />
+    <Project Path="Cinema/Lib/Shell/StillDeep.Examples.Cinema.Shell.csproj" />
+  </Folder>
+  <Folder Name="/Example/">
+    <Project Path="Example/BoxOffice/SimpleCinema.BoxOffice.csproj" />
+    <Project Path="Example/Concession/SimpleCinema.Concession.csproj" />
+    <Project Path="Example/Kiosk/SimpleCinema.Kiosk.csproj" />
+    <Project Path="Example/Usher/SimpleCinema.Usher.csproj" />
+    <Project Path="Example/Website/SimpleCinema.Website.csproj" />
+  </Folder>
+  <Folder Name="/Example/Lib/">
+    <Project Path="Example/Lib/Forms/SimpleCinema.Forms.csproj" />
+    <Project Path="Example/Lib/Core/SimpleCinema.Core.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/StillDeep.Examples.Cinema.Tests/StillDeep.Examples.Cinema.Tests.csproj" />
+    <Project Path="Tests/StillDeep.Examples.Cinema.Website.Tests/StillDeep.Examples.Cinema.Website.Tests.csproj" />
+  </Folder>
+</Solution>

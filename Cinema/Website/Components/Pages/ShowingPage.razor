@@ -1,0 +1,147 @@
+@page "/showing/{Id}"
+@inject Programme Programme
+@inject Orders Orders
+@inject NavigationManager Navigation
+@inject IOptions<SiteOptions> Options
+
+<PageTitle>@(_event?.DisplayName ?? T("Séance", "Showing")) — @Options.Value.Name</PageTitle>
+
+@if (_event is null || _showing is null)
+{
+    @* The form is here too: tickets sent once the sale has closed find this message, not a 400. *@
+    <form method="post" class="wrap panel notice" @formname="choose" @onsubmit="ChooseAsync">
+        <h1>@T("Billets indisponibles", "Tickets unavailable")</h1>
+        <p>@Messages.Explain(_unread ?? "showing_closed")</p>
+        <p><a class="button" href="./">@T("Voir le programme", "See the programme")</a></p>
+    </form>
+}
+else
+{
+    <div class="wrap narrow">
+        <section class="showing-head">
+            <ShowPoster Event="_event" Class="small" Eager="true" />
+            <div>
+                <h1>@_event.DisplayName</h1>
+                <p class="when">@When(Programme.Wall(_showing)) · @_showing.RoomLabel</p>
+                <ShowFacts Event="_event" />
+            </div>
+        </section>
+
+        @if (_refused is not null)
+        {
+            <p class="alert" role="alert">@Messages.Explain(_refused.Refused, _refused.Said)</p>
+        }
+
+        @if (_showing.Sections.Count > 1)
+        {
+            <h2>@T("Choisissez votre section", "Choose your section")</h2>
+            <div class="sections">
+                @foreach (TicketingShowingSection section in _showing.Sections)
+                {
+                    <a class="section @(section == _section ? "on" : null)" href="@(section.SoldOut ? null : $"showing/{Id}?section={section.SectionId}")" aria-current="@(section == _section ? "true" : null)">
+                        <strong>@section.Name</strong>
+                        <span>@(section.SoldOut ? T("Complet", "Sold out") : section.FromPrice is { } lowest ? T("dès ", "from ") + Money(lowest) : null)</span>
+                        <span class="muted">@Seating(section)</span>
+                    </a>
+                }
+            </div>
+        }
+
+        @if (_showing.Sections.Count == 0 || _section is not null)
+        {
+            <form method="post" class="panel" @formname="choose" @onsubmit="ChooseAsync">
+                <AntiforgeryToken />
+                <input type="hidden" name="section" value="@_section?.SectionId" />
+                <h2>@T("Vos billets", "Your tickets")</h2>
+                <div class="tiers">
+                    @foreach (TicketingShowingPrice price in _section?.Prices ?? _showing.Prices)
+                    {
+                        <label class="tier">
+                            <span>@price.Label</span>
+                            <strong>@Money(price.Amount)</strong>
+                            <input type="number" name="tier-@price.TierId" min="0" max="@Orders.MaxTickets" value="@_tickets.GetValueOrDefault(price.TierId)" inputmode="numeric" />
+                        </label>
+                    }
+                </div>
+                @if (_section is { Assigned: true })
+                {
+                    <h2>@T("Vos sièges", "Your seats")</h2>
+                    <p class="muted">@T("Un siège par billet.", "One seat per ticket.")</p>
+                    <HallPlan Seats="_seats" Chosen="_chosen" />
+                }
+                <p class="actions"><button type="submit" class="button">@T("Continuer", "Continue")</button></p>
+            </form>
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public string Id { get; set; } = string.Empty;
+
+    [SupplyParameterFromQuery(Name = "section")] public string? SectionId { get; set; }
+
+    [CascadingParameter] public HttpContext HttpContext { get; set; } = null!;
+
+    private ScheduledEvent? _event;
+    private EventSchedule? _showing;
+    private TicketingShowingSection? _section;
+    private IReadOnlyList<Seat> _seats = [];
+    private readonly Dictionary<string, int> _tickets = new(StringComparer.Ordinal);
+    private IReadOnlyList<string> _chosen = [];
+    private string? _unread;
+    private OrderOutcome? _refused;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (HttpMethods.IsPost(HttpContext.Request.Method))
+        {
+            IFormCollection form = await HttpContext.Request.ReadFormAsync();
+            SectionId = form["section"];
+            _chosen = [.. form["seat"].OfType<string>().Distinct()];
+            foreach (string field in form.Keys.Where(k => k.StartsWith("tier-", StringComparison.Ordinal)))
+            {
+                if (int.TryParse(form[field], NumberStyles.None, CultureInfo.InvariantCulture, out int quantity)) _tickets[field["tier-".Length..]] = quantity;
+            }
+        }
+        await LoadAsync();
+    }
+
+    /// <summary>How the section seats people, unless its name already says it, and the places left without numbers.</summary>
+    private static string Seating(TicketingShowingSection section)
+    {
+        string kind = section.Assigned ? T("Places numérotées", "Numbered seats") : T("Placement libre", "General seating");
+        string left = !section.Assigned && section.HasAvailable ? T($"{section.Available} places", $"{section.Available} left") : string.Empty;
+        return string.Join(" · ", new[] { kind, left }.Where(text => text.Length > 0 && !string.Equals(text, section.Name, StringComparison.OrdinalIgnoreCase)));
+    }
+
+    private async Task LoadAsync()
+    {
+        try
+        {
+            if (await Programme.ShowingAsync(Id, CancellationToken.None) is not { } found) return;
+            (_event, _showing) = found;
+            _section = _showing.Sections.FirstOrDefault(s => s.SectionId == SectionId) ?? (_showing.Sections.Count == 1 ? _showing.Sections[0] : null);
+            if (_section is { Assigned: true }) _seats = await Programme.SeatsAsync(Id, _section.SectionId, CancellationToken.None);
+        }
+        catch (Exception ex) when (Programme.Unreachable(ex))
+        {
+            _unread = "store_closed";
+            _event = null;
+        }
+    }
+
+    private async Task ChooseAsync()
+    {
+        if (_showing is null) return;
+        OrderOutcome outcome = await Orders.OpenAsync(new TicketWish(_showing, _section, _tickets, _chosen), Visitor.Address(HttpContext), Visitor.HeldOrder(HttpContext), CancellationToken.None);
+        if (outcome.Order is { } order)
+        {
+            Visitor.Hold(HttpContext, order.Token);
+            Navigation.NavigateTo($"order/{order.Token}");
+            return;
+        }
+        _refused = outcome;
+        // A seat may have been taken meanwhile: the plan is read again.
+        await LoadAsync();
+    }
+}

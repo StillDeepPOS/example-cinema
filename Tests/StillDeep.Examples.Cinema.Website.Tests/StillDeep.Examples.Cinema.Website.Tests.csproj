@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Guards of the ticketing website and of what every screen reads the same way (Common), on a simulated contract link.
+    No engine, no database, no server.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Cinema\Website\StillDeep.Examples.Cinema.Website.csproj" />
+    <!-- The simple example: its ticketing website. -->
+    <ProjectReference Include="..\..\Example\Lib\Core\SimpleCinema.Core.csproj" />
+  </ItemGroup>
+</Project>
