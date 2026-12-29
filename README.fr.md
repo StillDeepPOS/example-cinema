@@ -42,7 +42,7 @@ Les écrans ne calculent jamais un prix, une taxe ni un total : ils demandent au
 ### À partir d'un Ubuntu 26.04 neuf
 
 ```bash
-sudo apt install -y git
+sudo apt update && sudo apt install -y git
 sudo add-apt-repository -y ppa:dotnet/backports
 sudo apt update && sudo apt install -y dotnet-sdk-11.0
 git clone https://github.com/StillDeepPOS/example-cinema.git
